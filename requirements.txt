@@ -1,0 +1,35 @@
+# SIEM System Requirements
+# Log Collection and Processing
+psutil==5.9.6
+pywin32==306
+
+# Data Processing and Analysis
+pandas==2.1.4
+numpy==1.24.3
+scikit-learn==1.3.2
+
+# Machine Learning for Anomaly Detection
+tensorflow==2.15.0
+keras==2.15.0
+
+# Web Interface
+streamlit==1.29.0
+plotly==5.17.0
+altair==5.2.0
+
+# Data Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# Real-time Data Processing
+kafka-python==2.0.2
+websockets==12.0
+
+# Configuration and Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+schedule==1.2.0
+
+# Logging and Monitoring
+structlog==23.2.0
+colorama==0.4.6 

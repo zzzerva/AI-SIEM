@@ -1,0 +1,131 @@
+# AI-SIEM Configuration File
+
+# Log Collection Settings
+log_collection:
+  windows_events:
+    enabled: true
+    sources:
+      - Security
+      - System
+      - Application
+    interval: 5  # seconds
+    max_events: 1000
+  
+  firewall_logs:
+    enabled: true
+    path: "C:\\Windows\\System32\\wfpdiag.etl"
+    interval: 10
+  
+  apache_logs:
+    enabled: false
+    path: "data/apache_logs.log"
+    generate_synthetic: true
+
+# Data Processing
+data_processing:
+  storage:
+    format: "json"
+    path: "data/logs/"
+    compression: true
+  
+  real_time:
+    enabled: true
+    kafka:
+      enabled: false
+      bootstrap_servers: ["localhost:9092"]
+      topic: "siem_logs"
+    
+    websocket:
+      enabled: true
+      host: "localhost"
+      port: 8765
+
+# Machine Learning Settings
+ml:
+  models:
+    isolation_forest:
+      enabled: true
+      contamination: 0.1
+      random_state: 42
+    
+    one_class_svm:
+      enabled: true
+      kernel: "rbf"
+      nu: 0.1
+    
+    autoencoder:
+      enabled: true
+      layers: [64, 32, 16, 32, 64]
+      epochs: 50
+      batch_size: 32
+  
+  training:
+    data_path: "data/training/"
+    test_size: 0.2
+    validation_split: 0.2
+  
+  prediction:
+    threshold: 0.8
+    batch_size: 100
+
+# Web Interface
+web:
+  streamlit:
+    host: "localhost"
+    port: 8501
+    theme: "dark"
+  
+  dashboard:
+    refresh_interval: 5
+    max_display_logs: 1000
+    charts:
+      - "log_volume"
+      - "anomaly_detection"
+      - "system_metrics"
+      - "security_events"
+
+# Security Settings
+security:
+  encryption:
+    enabled: true
+    algorithm: "AES-256"
+    key_file: "config/encryption.key"
+  
+  authentication:
+    enabled: false
+    users:
+      admin:
+        password_hash: ""
+        role: "admin"
+  
+  audit:
+    enabled: true
+    log_file: "data/audit.log"
+
+# Monitoring and Alerting
+monitoring:
+  alerts:
+    enabled: true
+    email:
+      enabled: false
+      smtp_server: ""
+      smtp_port: 587
+      username: ""
+      password: ""
+    
+    webhook:
+      enabled: false
+      url: ""
+  
+  metrics:
+    enabled: true
+    collection_interval: 30
+    retention_days: 30
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "data/siem.log"
+  max_size: "10MB"
+  backup_count: 5 
